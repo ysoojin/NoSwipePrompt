@@ -1,9 +1,10 @@
 name: Build RootHide DEB
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-15
@@ -26,3 +27,21 @@ jobs:
           name: NoSwipePrompt-RootHide
           path: packages/*.deb
           if-no-files-found: error
+      - name: Publish DEB release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(awk '$1 == "Version:" {print $2; exit}' control)"
+          test -n "$version"
+          tag="v$version"
+          shopt -s nullglob
+          files=(packages/*.deb)
+          test "${#files[@]}" -gt 0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber
+          else
+            gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --title "NoSwipePrompt $version (RootHide)" --notes "Experimental RootHide build for iOS 17.0. Device compatibility has not been verified."
+          fi
