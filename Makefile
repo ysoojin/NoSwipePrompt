@@ -6,5 +6,5 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = NoSwipePrompt
 NoSwipePrompt_FILES = Tweak.xm
 NoSwipePrompt_CFLAGS = -fobjc-arc
-NoSwipePrompt_FRAMEWORKS = UIKit
+NoSwipePrompt_FRAMEWORKS = UIKit QuartzCore
 include $(THEOS_MAKE_PATH)/tweak.mk
