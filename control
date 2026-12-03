@@ -1,6 +1,6 @@
 Package: com.noswipeprompt.roothide
 Name: NoSwipePrompt
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm64e
 Description: Experimental lock screen swipe prompt suppression for iOS 17.0.
 Maintainer: NoSwipePrompt
